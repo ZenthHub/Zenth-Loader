@@ -152,7 +152,8 @@ local function loadUILib()
 		end
 	end
 	if not uiSrc then
-		local okH, rawH = pcall(game.HttpGet, game, UI_RAW_URL)
+		local bustUrl = UI_RAW_URL .. "?v=" .. tostring(os.time())
+		local okH, rawH = pcall(game.HttpGet, game, bustUrl)
 		if okH and type(rawH) == "string" and #rawH > 1000 then
 			uiSrc = rawH
 		else
