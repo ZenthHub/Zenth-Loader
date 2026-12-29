@@ -5,7 +5,7 @@ Public loader for **Zenth** (payload is verified and served privately via Cloudf
 ## Quick Load
 
 ```lua
-loadstring(game:HttpGet("https://raw.githubusercontent.com/Lypfy/Zenth-Loader/main/loader.luau"))()
+loadstring(game:HttpGet("https://raw.githubusercontent.com/ZenthHub/Zenth-Loader/main/loader.luau"))()
 ```
 
 - **Get Free Key (24h):** available inside the Key Gate UI after launching.

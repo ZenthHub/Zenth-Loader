@@ -6,8 +6,8 @@ local LOADER_VERSION = "1.3.0"
 local KEY_SERVER_URL = (getgenv and type(getgenv().ZENTH_KEY_SERVER_URL) == "string" and getgenv().ZENTH_KEY_SERVER_URL ~= "")
 		and getgenv().ZENTH_KEY_SERVER_URL:gsub("/+$", "")
 	or "https://zenth-key-server.zenth-api.workers.dev"
-local UI_RAW_URL = "https://raw.githubusercontent.com/Lypfy/zenth-ui/main/library_slim.lua"
-local DEFAULT_VERSION_URL = "https://raw.githubusercontent.com/Lypfy/Zenth/main/version.json"
+local UI_RAW_URL = "https://raw.githubusercontent.com/ZenthHub/zenth-ui/main/library_slim.lua"
+local DEFAULT_VERSION_URL = "https://raw.githubusercontent.com/ZenthHub/Zenth/main/version.json"
 local DEFAULT_BUY_URL = "https://discord.gg/zXsAMNdFsB"
 local KEY_FILE = "Zenth/key.txt"
 
