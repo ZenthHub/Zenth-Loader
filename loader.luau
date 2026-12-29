@@ -1,6 +1,3 @@
--- Zenth Production Loader (Key-gated, private payload delivery via Cloudflare Worker + D1)
--- PlaceId-safe, auto-waits for game tables & loading screen, saves valid key to Zenth/key.txt
-
 local TARGET_PLACE_ID = 82432929049078
 local LOADER_VERSION = "1.3.0"
 local KEY_SERVER_URL = (getgenv and type(getgenv().ZENTH_KEY_SERVER_URL) == "string" and getgenv().ZENTH_KEY_SERVER_URL ~= "")
@@ -31,7 +28,6 @@ while not lp do
 	lp = Players.LocalPlayer
 end
 
--- Wait until game tables & loading screen finish (capped at 30s so it never hangs)
 local deadline = os.clock() + 30
 while os.clock() < deadline do
 	if lp:GetAttribute("TablesReady") == true and lp:GetAttribute("LoadingScreenDone") == true then
@@ -45,7 +41,6 @@ if getgenv then
 	getgenv().ZENTH_VERSION_URL = getgenv().ZENTH_VERSION_URL or DEFAULT_VERSION_URL
 end
 
--- Executor HTTP request wrapper
 local httpRequest = (syn and syn.request) or (http and http.request) or http_request or request
 local function postJson(url, payloadTable)
 	if type(httpRequest) ~= "function" then
@@ -182,7 +177,6 @@ local function getLogoUri()
 end
 
 local function fetchAndRunPayload(key, hwid)
-	-- Local dev opt-in override
 	if (getgenv and getgenv().ZENTH_USE_LOCAL == true) and isfile and readfile and isfile("zenth.luau") then
 		local okL, rawL = pcall(readfile, "zenth.luau")
 		if okL and type(rawL) == "string" and #rawL > 1000 then
@@ -229,7 +223,6 @@ end
 local hwid = getDeviceHwid()
 local savedKey = readSavedKey()
 
--- Match Zenth Glacier Teal accent on Key Gate
 if Lib.SetAccent then
 	pcall(Lib.SetAccent, Lib, Color3.fromRGB(86, 182, 170))
 end
@@ -290,7 +283,6 @@ gate = Lib:CreateKeyGate({
 		end
 	end,
 	OnSuccess = function(key)
-		-- Download private dist/zenth.luau and run it (Zenth auto-cleans the Key Gate UI instance)
 		task.spawn(function()
 			local ok, err = fetchAndRunPayload(key, hwid)
 			if not ok then
