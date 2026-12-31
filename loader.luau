@@ -1,5 +1,5 @@
 local TARGET_PLACE_ID = 82432929049078
-local LOADER_VERSION = "1.3.0"
+local LOADER_VERSION = "1.4.0"
 local KEY_SERVER_URL = (getgenv and type(getgenv().ZENTH_KEY_SERVER_URL) == "string" and getgenv().ZENTH_KEY_SERVER_URL ~= "")
 		and getgenv().ZENTH_KEY_SERVER_URL:gsub("/+$", "")
 	or "https://zenth-key-server.zenth-api.workers.dev"
@@ -230,7 +230,7 @@ end
 local gate = nil
 gate = Lib:CreateKeyGate({
 	Title = "Zenth Key System",
-	Subtitle = "Enter a Free (24h) or Premium key to launch.",
+	Subtitle = "v" .. LOADER_VERSION .. "  ·  Enter a Free (24h) or Premium key to launch.",
 	Logo = getLogoUri(),
 	DefaultKey = savedKey,
 	AutoVerify = (savedKey ~= ""),
