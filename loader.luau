@@ -192,26 +192,43 @@ local function fetchAndRunPayload(key, hwid)
 
 	local resp, reqErr = postJson(KEY_SERVER_URL .. "/api/payload", { key = key, hwid = hwid })
 	if not resp then
-		return false, reqErr
+		return false, "HTTP request failed: " .. tostring(reqErr)
 	end
 	local status = tonumber(resp.StatusCode or resp.status) or 0
 	local body = tostring(resp.Body or resp.body or "")
 	if status ~= 200 or #body < 1000 then
 		local okJ, data = pcall(HttpService.JSONDecode, HttpService, body)
-		local code = (okJ and type(data) == "table" and data.error) or ("HTTP " .. tostring(status))
+		local code = (okJ and type(data) == "table" and data.error) or string.format("HTTP %d (%d bytes)", status, #body)
 		return false, mapKeyError(code)
 	end
 
 	local fn, compileErr = loadstring(body)
 	if not fn then
-		return false, "Compile error: " .. tostring(compileErr)
+		return false, string.format("Compile error (%dB): %s", #body, tostring(compileErr):sub(1, 140))
 	end
 	local okRun, runErr = pcall(fn)
 	if not okRun then
 		warn("[Zenth Loader] Runtime error:", tostring(runErr))
-		return false, tostring(runErr)
+		return false, string.format("Runtime error: %s", tostring(runErr):sub(1, 140))
 	end
 	return true
+end
+
+local function showLaunchError(msg, gateObj)
+	local text = tostring(msg or "Unknown launch error")
+	warn("[Zenth Loader] Launch failed:", text)
+	pcall(function()
+		if gateObj and type(gateObj.SetStatus) == "function" then
+			gateObj:SetStatus(text, "error")
+		end
+	end)
+	pcall(function()
+		game:GetService("StarterGui"):SetCore("SendNotification", {
+			Title = "Zenth Launch Error",
+			Text = text:sub(1, 180),
+			Duration = 10,
+		})
+	end)
 end
 
 local Lib, uiErr = loadUILib()
@@ -286,7 +303,7 @@ gate = Lib:CreateKeyGate({
 		task.spawn(function()
 			local ok, err = fetchAndRunPayload(key, hwid)
 			if not ok then
-				warn("[Zenth Loader] Launch failed:", tostring(err))
+				showLaunchError(err, gate)
 			end
 		end)
 	end,
